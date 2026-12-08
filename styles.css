@@ -82,8 +82,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 .gallery { padding-block: 1.65rem 2.8rem; scroll-margin-top: 1rem; }
-.gallery-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.35rem; }
+.gallery-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.35rem; }
 .gallery h2 { margin: 0; font-size: clamp(1.8rem, 3.8vw, 3.35rem); font-weight: 650; letter-spacing: -.066em; }
+.filter-controls { display: flex; gap: .65rem 1rem; flex-wrap: wrap; }
 .filters { display: flex; flex-wrap: wrap; gap: .35rem; }
 .filters button, .lightbox button {
   background: transparent;
@@ -110,8 +111,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: .4rem .75rem .4rem .9rem;
 }
 .card-info h3 { margin: 0; font-size: .97rem; font-weight: 620; letter-spacing: -.018em; }
+.card-resolution, .preview-resolution { display: block; margin-top: .2rem; font-size: .84rem; color: var(--muted); }
 .card-download { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .25rem .35rem; color: var(--muted); font-size: .875rem; white-space: nowrap; }
 .card-download:hover { color: var(--accent); }
+.empty-gallery { color: var(--muted); padding-block: 1rem; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
 
 .lightbox {

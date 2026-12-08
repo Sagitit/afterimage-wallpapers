@@ -1,25 +1,35 @@
-const filters = document.querySelector('.filters');
-const filterButtons = [...filters.querySelectorAll('[data-filter]')];
+const filterControls = document.querySelector('.filter-controls');
+const filterGroups = [...filterControls.querySelectorAll('.filters')];
 const cards = [...document.querySelectorAll('.wallpaper')];
 const resultCount = document.querySelector('#result-count');
+const emptyGallery = document.querySelector('.empty-gallery');
 const lightbox = document.querySelector('.lightbox');
 const previewTitle = document.querySelector('#preview-title');
 const previewImage = document.querySelector('.lightbox-image');
 const previewDownload = document.querySelector('.lightbox-download');
+const previewResolution = document.querySelector('.preview-resolution');
 
 let activeCards = cards;
 let activeIndex = 0;
 let opener = null;
 
-filters.hidden = false;
-for (const button of filterButtons) {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    for (const item of filterButtons) item.setAttribute('aria-pressed', String(item === button));
-    activeCards = cards.filter(card => filter === 'all' || card.dataset.tone === filter);
-    for (const card of cards) card.hidden = !activeCards.includes(card);
-    resultCount.textContent = `${activeCards.length} wallpapers shown.`;
-  });
+filterControls.hidden = false;
+for (const group of filterGroups) {
+  const buttons = [...group.querySelectorAll('[data-filter]')];
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+      filterGallery();
+    });
+  }
+}
+
+function filterGallery() {
+  const filters = filterGroups.map(group => [group.dataset.field, group.querySelector('[aria-pressed="true"]').dataset.filter]);
+  activeCards = cards.filter(card => filters.every(([field, value]) => value === 'all' || card.dataset[field] === value));
+  for (const card of cards) card.hidden = !activeCards.includes(card);
+  emptyGallery.hidden = activeCards.length > 0;
+  resultCount.textContent = `${activeCards.length} wallpapers shown.`;
 }
 
 if (typeof lightbox.showModal === 'function') {
@@ -60,6 +70,7 @@ function showPreview() {
   const image = card.querySelector('img');
   const download = card.querySelector('.card-download');
   previewTitle.textContent = card.querySelector('h3').textContent;
+  previewResolution.textContent = card.dataset.collection === 'botanical' ? 'Upscaled 4K' : 'Native 4K';
   previewImage.src = image.getAttribute('src');
   previewImage.alt = image.alt;
   previewDownload.href = download.href;

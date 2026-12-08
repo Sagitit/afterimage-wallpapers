@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Download 25 native 4K OLED gradient wallpapers as full-resolution PNGs.">
+  <meta name="description" content="Download OLED gradients and soft-focus botanical wallpapers as 3840 × 2160 PNGs.">
   <meta name="theme-color" content="#000000">
   <title>Afterimage — 4K OLED Wallpapers</title>
   <link rel="stylesheet" href="styles.css">
@@ -20,37 +20,35 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Light<br>on black.</h1>
-        <p>25 gradient wallpapers with pure blacks, soft color, and fine grain. Rendered in native 4K for OLED displays.</p>
+        <p>Native 4K OLED gradients and soft-focus botanical wallpapers. Preview the collection and download full-size PNGs.</p>
         <a class="primary-link" href="#gallery">Browse wallpapers</a>
       </div>
       <figure class="hero-art">
-        <img src="previews/opaline-lens-featured.jpg" alt="A tilted glass halo with an icy blue outer rim and a warm copper inner rim" width="1440" height="810" fetchpriority="high">
-        <figcaption><span>Opaline Lens</span><span>3840 × 2160</span></figcaption>
+        <img src="previews/chromatic-tides-featured.jpg" alt="A broad wave of magenta, pearl, and turquoise light" width="1440" height="810" fetchpriority="high">
+        <figcaption><span>Chromatic Tides</span><span>3840 × 2160</span></figcaption>
       </figure>
     </section>
 
     <section class="gallery wrap" id="gallery" aria-labelledby="gallery-title">
       <div class="gallery-header">
         <h2 id="gallery-title">Wallpapers</h2>
-        <div class="filters" role="group" aria-label="Filter by color" hidden>
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="cool" aria-pressed="false">Cool</button>
-          <button type="button" data-filter="warm" aria-pressed="false">Warm</button>
-          <button type="button" data-filter="mixed" aria-pressed="false">Mixed</button>
+        <div class="filter-controls" hidden>
+          <div class="filters" role="group" aria-label="Filter by style" data-field="collection">
+            <button type="button" data-filter="all" aria-pressed="true">All styles</button>
+            <button type="button" data-filter="gradient" aria-pressed="false">Gradients</button>
+            <button type="button" data-filter="botanical" aria-pressed="false">Botanical macro</button>
+          </div>
+          <div class="filters" role="group" aria-label="Filter by color" data-field="tone">
+            <button type="button" data-filter="all" aria-pressed="true">All colors</button>
+            <button type="button" data-filter="cool" aria-pressed="false">Cool</button>
+            <button type="button" data-filter="warm" aria-pressed="false">Warm</button>
+            <button type="button" data-filter="mixed" aria-pressed="false">Mixed</button>
+          </div>
         </div>
       </div>
       <p class="visually-hidden" id="result-count" aria-live="polite"></p>
       <div class="gallery-grid">
-        <article class="wallpaper" data-tone="mixed">
-          <a class="art-link" href="previews/opaline-lens.jpg" aria-label="Preview Opaline Lens">
-            <img src="previews/opaline-lens.jpg" alt="A tilted glass halo with an icy blue outer rim and a warm copper inner rim" width="960" height="540" loading="lazy" decoding="async">
-          </a>
-          <div class="card-info">
-            <h3>Opaline Lens</h3>
-            <a class="card-download" href="wallpapers/opaline-lens-4k.png" download="Opaline Lens - 4K.png" aria-label="Download Opaline Lens as a 4K PNG">Download PNG</a>
-          </div>
-        </article>
-        <article class="wallpaper" data-tone="mixed">
+        <article class="wallpaper" data-collection="gradient" data-tone="mixed">
           <a class="art-link" href="previews/chromatic-tides.jpg" aria-label="Preview Chromatic Tides">
             <img src="previews/chromatic-tides.jpg" alt="A broad wave of magenta, pearl, and turquoise light" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -59,7 +57,7 @@
             <a class="card-download" href="wallpapers/chromatic-tides-4k.png" download="Chromatic Tides - 4K.png" aria-label="Download Chromatic Tides as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="cool">
+        <article class="wallpaper" data-collection="gradient" data-tone="cool">
           <a class="art-link" href="previews/cyan-eclipse.jpg" aria-label="Preview Cyan Eclipse">
             <img src="previews/cyan-eclipse.jpg" alt="A slim cyan and cobalt ring around a black center" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -68,7 +66,7 @@
             <a class="card-download" href="wallpapers/cyan-eclipse-4k.png" download="Cyan Eclipse - 4K.png" aria-label="Download Cyan Eclipse as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="warm">
+        <article class="wallpaper" data-collection="gradient" data-tone="warm">
           <a class="art-link" href="previews/sunken-sun.jpg" aria-label="Preview Sunken Sun">
             <img src="previews/sunken-sun.jpg" alt="An amber-red eclipse rising from the lower edge" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -77,7 +75,7 @@
             <a class="card-download" href="wallpapers/sunken-sun-4k.png" download="Sunken Sun - 4K.png" aria-label="Download Sunken Sun as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="cool">
+        <article class="wallpaper" data-collection="gradient" data-tone="cool">
           <a class="art-link" href="previews/jade-refractor.jpg" aria-label="Preview Jade Refractor">
             <img src="previews/jade-refractor.jpg" alt="Jade and icy blue light pouring from the upper right" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -86,7 +84,7 @@
             <a class="card-download" href="wallpapers/jade-refractor-4k.png" download="Jade Refractor - 4K.png" aria-label="Download Jade Refractor as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="mixed">
+        <article class="wallpaper" data-collection="gradient" data-tone="mixed">
           <a class="art-link" href="previews/violet-afterglow.jpg" aria-label="Preview Violet Afterglow">
             <img src="previews/violet-afterglow.jpg" alt="A floating violet oval with a warm amber core" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -95,7 +93,7 @@
             <a class="card-download" href="wallpapers/violet-afterglow-4k.png" download="Violet Afterglow - 4K.png" aria-label="Download Violet Afterglow as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="mixed">
+        <article class="wallpaper" data-collection="gradient" data-tone="mixed">
           <a class="art-link" href="previews/dragonfruit.jpg" aria-label="Preview Dragonfruit">
             <img src="previews/dragonfruit.jpg" alt="A hot pink bloom fading through electric violet" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -104,7 +102,7 @@
             <a class="card-download" href="wallpapers/dragonfruit-4k.png" download="Dragonfruit - 4K.png" aria-label="Download Dragonfruit as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="cool">
+        <article class="wallpaper" data-collection="gradient" data-tone="cool">
           <a class="art-link" href="previews/moonstone.jpg" aria-label="Preview Moonstone">
             <img src="previews/moonstone.jpg" alt="A soft lilac bloom with a cool blue edge" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -113,7 +111,7 @@
             <a class="card-download" href="wallpapers/moonstone-4k.png" download="Moonstone - 4K.png" aria-label="Download Moonstone as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="warm">
+        <article class="wallpaper" data-collection="gradient" data-tone="warm">
           <a class="art-link" href="previews/solar-meridian.jpg" aria-label="Preview Solar Meridian">
             <img src="previews/solar-meridian.jpg" alt="A low gold arc surrounded by a soft red halo" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -122,7 +120,7 @@
             <a class="card-download" href="wallpapers/solar-meridian-4k.png" download="Solar Meridian - 4K.png" aria-label="Download Solar Meridian as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="mixed">
+        <article class="wallpaper" data-collection="gradient" data-tone="mixed">
           <a class="art-link" href="previews/blacklight.jpg" aria-label="Preview Blacklight">
             <img src="previews/blacklight.jpg" alt="An ultraviolet ribbon with a narrow lime highlight" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -131,7 +129,7 @@
             <a class="card-download" href="wallpapers/blacklight-4k.png" download="Blacklight - 4K.png" aria-label="Download Blacklight as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="cool">
+        <article class="wallpaper" data-collection="gradient" data-tone="cool">
           <a class="art-link" href="previews/blue-hour.jpg" aria-label="Preview Blue Hour">
             <img src="previews/blue-hour.jpg" alt="A blue dome of light with a lilac reflection" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -140,7 +138,7 @@
             <a class="card-download" href="wallpapers/blue-hour-4k.png" download="Blue Hour - 4K.png" aria-label="Download Blue Hour as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="warm">
+        <article class="wallpaper" data-collection="gradient" data-tone="warm">
           <a class="art-link" href="previews/amber-bloom.jpg" aria-label="Preview Amber Bloom">
             <img src="previews/amber-bloom.jpg" alt="An amber and rose glow sweeping up from the left" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -149,7 +147,7 @@
             <a class="card-download" href="wallpapers/amber-bloom-4k.png" download="Amber Bloom - 4K.png" aria-label="Download Amber Bloom as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="mixed">
+        <article class="wallpaper" data-collection="gradient" data-tone="mixed">
           <a class="art-link" href="previews/orchid-phase.jpg" aria-label="Preview Orchid Phase">
             <img src="previews/orchid-phase.jpg" alt="Overlapping pink and cyan rings on black" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -158,7 +156,7 @@
             <a class="card-download" href="wallpapers/orchid-phase-4k.png" download="Orchid Phase - 4K.png" aria-label="Download Orchid Phase as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="cool">
+        <article class="wallpaper" data-collection="gradient" data-tone="cool">
           <a class="art-link" href="previews/polar-halo.jpg" aria-label="Preview Polar Halo">
             <img src="previews/polar-halo.jpg" alt="A cobalt and turquoise dome with a lilac base" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -167,7 +165,7 @@
             <a class="card-download" href="wallpapers/polar-halo-4k.png" download="Polar Halo - 4K.png" aria-label="Download Polar Halo as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="warm">
+        <article class="wallpaper" data-collection="gradient" data-tone="warm">
           <a class="art-link" href="previews/apricot-static.jpg" aria-label="Preview Apricot Static">
             <img src="previews/apricot-static.jpg" alt="Apricot and hot pink glow fading into indigo" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -176,7 +174,7 @@
             <a class="card-download" href="wallpapers/apricot-static-4k.png" download="Apricot Static - 4K.png" aria-label="Download Apricot Static as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="cool">
+        <article class="wallpaper" data-collection="gradient" data-tone="cool">
           <a class="art-link" href="previews/glacial-bloom.jpg" aria-label="Preview Glacial Bloom">
             <img src="previews/glacial-bloom.jpg" alt="Icy cyan and mint light rising from the lower right" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -185,7 +183,7 @@
             <a class="card-download" href="wallpapers/glacial-bloom-4k.png" download="Glacial Bloom - 4K.png" aria-label="Download Glacial Bloom as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="mixed">
+        <article class="wallpaper" data-collection="gradient" data-tone="mixed">
           <a class="art-link" href="previews/lapis-and-gold.jpg" aria-label="Preview Lapis and Gold">
             <img src="previews/lapis-and-gold.jpg" alt="A pocket of rich gold surrounded by cobalt" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -194,7 +192,7 @@
             <a class="card-download" href="wallpapers/lapis-and-gold-4k.png" download="Lapis and Gold - 4K.png" aria-label="Download Lapis and Gold as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="warm">
+        <article class="wallpaper" data-collection="gradient" data-tone="warm">
           <a class="art-link" href="previews/cherry-dusk.jpg" aria-label="Preview Cherry Dusk">
             <img src="previews/cherry-dusk.jpg" alt="Cherry red and peach light glowing up from the bottom" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -203,7 +201,7 @@
             <a class="card-download" href="wallpapers/cherry-dusk-4k.png" download="Cherry Dusk - 4K.png" aria-label="Download Cherry Dusk as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="cool">
+        <article class="wallpaper" data-collection="gradient" data-tone="cool">
           <a class="art-link" href="previews/viridian-horizon.jpg" aria-label="Preview Viridian Horizon">
             <img src="previews/viridian-horizon.jpg" alt="A thin emerald and mint glow floating against black" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -212,7 +210,7 @@
             <a class="card-download" href="wallpapers/viridian-horizon-4k.png" download="Viridian Horizon - 4K.png" aria-label="Download Viridian Horizon as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="cool">
+        <article class="wallpaper" data-collection="gradient" data-tone="cool">
           <a class="art-link" href="previews/ultraviolet-fold.jpg" aria-label="Preview Ultraviolet Fold">
             <img src="previews/ultraviolet-fold.jpg" alt="A curved cobalt and lavender ribbon with a rose edge" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -221,7 +219,7 @@
             <a class="card-download" href="wallpapers/ultraviolet-fold-4k.png" download="Ultraviolet Fold - 4K.png" aria-label="Download Ultraviolet Fold as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="warm">
+        <article class="wallpaper" data-collection="gradient" data-tone="warm">
           <a class="art-link" href="previews/copper-current.jpg" aria-label="Preview Copper Current">
             <img src="previews/copper-current.jpg" alt="A warm copper and magenta ribbon sweeping diagonally through black" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -230,7 +228,7 @@
             <a class="card-download" href="wallpapers/copper-current-4k.png" download="Copper Current - 4K.png" aria-label="Download Copper Current as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="warm">
+        <article class="wallpaper" data-collection="gradient" data-tone="warm">
           <a class="art-link" href="previews/rose-quartz.jpg" aria-label="Preview Rose Quartz">
             <img src="previews/rose-quartz.jpg" alt="A tilted pink and peach glow with a lilac edge" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -239,7 +237,7 @@
             <a class="card-download" href="wallpapers/rose-quartz-4k.png" download="Rose Quartz - 4K.png" aria-label="Download Rose Quartz as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="mixed">
+        <article class="wallpaper" data-collection="gradient" data-tone="mixed">
           <a class="art-link" href="previews/plum-current.jpg" aria-label="Preview Plum Current">
             <img src="previews/plum-current.jpg" alt="A sweeping coral and purple ribbon with cobalt at the left" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -248,7 +246,7 @@
             <a class="card-download" href="wallpapers/plum-current-4k.png" download="Plum Current - 4K.png" aria-label="Download Plum Current as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="mixed">
+        <article class="wallpaper" data-collection="gradient" data-tone="mixed">
           <a class="art-link" href="previews/verdigris.jpg" aria-label="Preview Verdigris">
             <img src="previews/verdigris.jpg" alt="Burnt orange melting through pale gold into mint and teal" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -257,7 +255,7 @@
             <a class="card-download" href="wallpapers/verdigris-4k.png" download="Verdigris - 4K.png" aria-label="Download Verdigris as a 4K PNG">Download PNG</a>
           </div>
         </article>
-        <article class="wallpaper" data-tone="mixed">
+        <article class="wallpaper" data-collection="gradient" data-tone="mixed">
           <a class="art-link" href="previews/acid-bloom.jpg" aria-label="Preview Acid Bloom">
             <img src="previews/acid-bloom.jpg" alt="Lime green light fading into teal and deep blue" width="960" height="540" loading="lazy" decoding="async">
           </a>
@@ -266,19 +264,83 @@
             <a class="card-download" href="wallpapers/acid-bloom-4k.png" download="Acid Bloom - 4K.png" aria-label="Download Acid Bloom as a 4K PNG">Download PNG</a>
           </div>
         </article>
+        <article class="wallpaper" data-collection="botanical" data-tone="mixed">
+          <a class="art-link" href="previews/amber-tide.jpg" aria-label="Preview Amber Tide">
+            <img src="previews/amber-tide.jpg" alt="A golden grass plume against deep teal" width="960" height="540" loading="lazy" decoding="async">
+          </a>
+          <div class="card-info">
+            <div><h3>Amber Tide</h3><span class="card-resolution">Upscaled 4K</span></div>
+            <a class="card-download" href="wallpapers/amber-tide-4k.png" download="Amber Tide - 4K.png" aria-label="Download Amber Tide as a 4K PNG">Download PNG</a>
+          </div>
+        </article>
+        <article class="wallpaper" data-collection="botanical" data-tone="mixed">
+          <a class="art-link" href="previews/rose-voltage.jpg" aria-label="Preview Rose Voltage">
+            <img src="previews/rose-voltage.jpg" alt="Fine hot-pink cactus spines against cobalt blue" width="960" height="540" loading="lazy" decoding="async">
+          </a>
+          <div class="card-info">
+            <div><h3>Rose Voltage</h3><span class="card-resolution">Upscaled 4K</span></div>
+            <a class="card-download" href="wallpapers/rose-voltage-4k.png" download="Rose Voltage - 4K.png" aria-label="Download Rose Voltage as a 4K PNG">Download PNG</a>
+          </div>
+        </article>
+        <article class="wallpaper" data-collection="botanical" data-tone="mixed">
+          <a class="art-link" href="previews/mint-veil.jpg" aria-label="Preview Mint Veil">
+            <img src="previews/mint-veil.jpg" alt="A mint-green petal fading into blush and plum" width="960" height="540" loading="lazy" decoding="async">
+          </a>
+          <div class="card-info">
+            <div><h3>Mint Veil</h3><span class="card-resolution">Upscaled 4K</span></div>
+            <a class="card-download" href="wallpapers/mint-veil-4k.png" download="Mint Veil - 4K.png" aria-label="Download Mint Veil as a 4K PNG">Download PNG</a>
+          </div>
+        </article>
+        <article class="wallpaper" data-collection="botanical" data-tone="cool">
+          <a class="art-link" href="previews/glacier.jpg" aria-label="Preview Glacier">
+            <img src="previews/glacier.jpg" alt="Backlit fern details against icy blues" width="960" height="540" loading="lazy" decoding="async">
+          </a>
+          <div class="card-info">
+            <div><h3>Glacier</h3><span class="card-resolution">Upscaled 4K</span></div>
+            <a class="card-download" href="wallpapers/glacier-4k.png" download="Glacier - 4K.png" aria-label="Download Glacier as a 4K PNG">Download PNG</a>
+          </div>
+        </article>
+        <article class="wallpaper" data-collection="botanical" data-tone="cool">
+          <a class="art-link" href="previews/orchid.jpg" aria-label="Preview Orchid">
+            <img src="previews/orchid.jpg" alt="Fine hairs on a lilac and plum iris petal" width="960" height="540" loading="lazy" decoding="async">
+          </a>
+          <div class="card-info">
+            <div><h3>Orchid</h3><span class="card-resolution">Upscaled 4K</span></div>
+            <a class="card-download" href="wallpapers/orchid-4k.png" download="Orchid - 4K.png" aria-label="Download Orchid as a 4K PNG">Download PNG</a>
+          </div>
+        </article>
+        <article class="wallpaper" data-collection="botanical" data-tone="warm">
+          <a class="art-link" href="previews/citron.jpg" aria-label="Preview Citron">
+            <img src="previews/citron.jpg" alt="Fine grass fibers in yellow-green and olive light" width="960" height="540" loading="lazy" decoding="async">
+          </a>
+          <div class="card-info">
+            <div><h3>Citron</h3><span class="card-resolution">Upscaled 4K</span></div>
+            <a class="card-download" href="wallpapers/citron-4k.png" download="Citron - 4K.png" aria-label="Download Citron as a 4K PNG">Download PNG</a>
+          </div>
+        </article>
+        <article class="wallpaper" data-collection="botanical" data-tone="warm">
+          <a class="art-link" href="previews/ember.jpg" aria-label="Preview Ember">
+            <img src="previews/ember.jpg" alt="Copper cactus spines against a deep red field" width="960" height="540" loading="lazy" decoding="async">
+          </a>
+          <div class="card-info">
+            <div><h3>Ember</h3><span class="card-resolution">Upscaled 4K</span></div>
+            <a class="card-download" href="wallpapers/ember-4k.png" download="Ember - 4K.png" aria-label="Download Ember as a 4K PNG">Download PNG</a>
+          </div>
+        </article>
       </div>
+      <p class="empty-gallery" hidden>No wallpapers match these filters.</p>
     </section>
   </main>
 
   <footer class="site-footer wrap">
-    <span>Afterimage</span>
+    <a href="/">Sagitit’s projects</a>
     <a href="https://github.com/Sagitit/afterimage-wallpapers">GitHub repository</a>
   </footer>
 
   <dialog class="lightbox" aria-labelledby="preview-title">
     <div class="lightbox-inner">
       <div class="lightbox-header">
-        <h2 id="preview-title"></h2>
+        <div><h2 id="preview-title"></h2><span class="preview-resolution"></span></div>
         <button class="close-preview" type="button" autofocus>Close</button>
       </div>
       <img class="lightbox-image" alt="" width="960" height="540">
