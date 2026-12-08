@@ -37,8 +37,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   place-items: center;
 }
 .mark::before { content: ""; width: .98rem; height: .7rem; border-radius: 50%; background: #000; }
-.header-link, .site-footer a { font-size: .95rem; color: var(--muted); }
-.header-link:hover, .site-footer a:hover { color: #fff; }
+.site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem clamp(.85rem, 2.6vw, 2rem); }
+.site-nav a, .site-footer a { font-size: .94rem; color: var(--muted); }
+.site-nav a:hover, .site-nav a[aria-current="page"], .site-footer a:hover { color: #fff; }
 
 .hero {
   min-height: 32rem;
@@ -80,10 +81,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--muted);
   font-size: .875rem;
 }
+.hero-art figcaption a { color: var(--accent); }
+.hero-art figcaption a:hover { text-decoration: underline; text-underline-offset: .24em; }
 
 .gallery { padding-block: 1.65rem 2.8rem; scroll-margin-top: 1rem; }
 .gallery-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.35rem; }
 .gallery h2 { margin: 0; font-size: clamp(1.8rem, 3.8vw, 3.35rem); font-weight: 650; letter-spacing: -.066em; }
+.search-control { width: min(100%, 17rem); }
+.search-control input { width: 100%; min-height: 2.85rem; padding: .55rem .75rem; background: #100c15; border: 1px solid #3c3346; border-radius: .42rem; color: #f3f0f6; font: inherit; }
+.search-control input::placeholder { color: #a9a4b0; }
+.filter-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .7rem 1rem; padding-bottom: 1.05rem; }
+#result-count { margin: 0; color: var(--muted); font-size: .9rem; }
 .filter-controls { display: flex; gap: .65rem 1rem; flex-wrap: wrap; }
 .filters { display: flex; flex-wrap: wrap; gap: .35rem; }
 .filters button, .lightbox button {
@@ -145,11 +153,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 @media (max-width: 38rem) {
   .wrap { width: calc(100% - 2rem); }
-  .site-header { min-height: 3.85rem; }
+  .site-header { min-height: 3.85rem; flex-wrap: wrap; padding-block: .75rem; }
+  .site-nav a { font-size: .88rem; }
   .hero { grid-template-columns: 1fr; padding-block: 3.25rem 1.75rem; gap: 1.5rem; }
   .hero h1 { font-size: clamp(3.8rem, 14vw, 5.5rem); margin-bottom: 1.1rem; }
   .hero p { margin-bottom: 1.25rem; }
   .gallery-header { flex-direction: column; align-items: flex-start; }
+  .search-control { width: 100%; }
   .gallery-grid { grid-template-columns: 1fr; }
   .lightbox-actions { flex-wrap: wrap; }
 }

@@ -1,5 +1,6 @@
 const filterControls = document.querySelector('.filter-controls');
 const filterGroups = [...filterControls.querySelectorAll('.filters')];
+const search = document.querySelector('#wallpaper-search');
 const cards = [...document.querySelectorAll('.wallpaper')];
 const resultCount = document.querySelector('#result-count');
 const emptyGallery = document.querySelector('.empty-gallery');
@@ -13,7 +14,10 @@ let activeCards = cards;
 let activeIndex = 0;
 let opener = null;
 
-filterControls.hidden = false;
+document.querySelector('.filter-bar').hidden = false;
+search.closest('.search-control').hidden = false;
+search.addEventListener('input', filterGallery);
+filterGallery();
 for (const group of filterGroups) {
   const buttons = [...group.querySelectorAll('[data-filter]')];
   for (const button of buttons) {
@@ -26,10 +30,14 @@ for (const group of filterGroups) {
 
 function filterGallery() {
   const filters = filterGroups.map(group => [group.dataset.field, group.querySelector('[aria-pressed="true"]').dataset.filter]);
-  activeCards = cards.filter(card => filters.every(([field, value]) => value === 'all' || card.dataset[field] === value));
+  const query = search.value.trim().toLocaleLowerCase();
+  activeCards = cards.filter(card => {
+    const matchesName = card.querySelector('h3').textContent.toLocaleLowerCase().includes(query);
+    return matchesName && filters.every(([field, value]) => value === 'all' || card.dataset[field] === value);
+  });
   for (const card of cards) card.hidden = !activeCards.includes(card);
   emptyGallery.hidden = activeCards.length > 0;
-  resultCount.textContent = `${activeCards.length} wallpapers shown.`;
+  resultCount.textContent = activeCards.length === 1 ? '1 wallpaper' : `${activeCards.length} wallpapers`;
 }
 
 if (typeof lightbox.showModal === 'function') {

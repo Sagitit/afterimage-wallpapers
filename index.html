@@ -13,7 +13,11 @@
   <a class="skip-link" href="#gallery">Skip to wallpapers</a>
   <header class="site-header wrap">
     <a class="wordmark" href="./" aria-label="Afterimage home"><span class="mark" aria-hidden="true"></span>Afterimage</a>
-    <a class="header-link" href="#gallery">Wallpapers</a>
+    <nav class="site-nav" aria-label="Projects">
+      <a href="/">Projects</a>
+      <a href="/projects/harbor-dock/">Harbor Dock</a>
+      <a href="./" aria-current="page">Afterimage</a>
+    </nav>
   </header>
 
   <main>
@@ -25,14 +29,20 @@
       </div>
       <figure class="hero-art">
         <img src="previews/chromatic-tides-featured.jpg" alt="A broad wave of magenta, pearl, and turquoise light" width="1440" height="810" fetchpriority="high">
-        <figcaption><span>Chromatic Tides</span><span>3840 × 2160</span></figcaption>
+        <figcaption><span>Chromatic Tides</span><a href="wallpapers/chromatic-tides-4k.png" download="Chromatic Tides - 4K.png" aria-label="Download Chromatic Tides as a 4K PNG">Download 4K PNG</a></figcaption>
       </figure>
     </section>
 
     <section class="gallery wrap" id="gallery" aria-labelledby="gallery-title">
       <div class="gallery-header">
         <h2 id="gallery-title">Wallpapers</h2>
-        <div class="filter-controls" hidden>
+        <div class="search-control" hidden>
+          <label for="wallpaper-search" class="visually-hidden">Search wallpapers by name</label>
+          <input type="search" id="wallpaper-search" placeholder="Search wallpapers" autocomplete="off">
+        </div>
+      </div>
+      <div class="filter-bar" hidden>
+        <div class="filter-controls">
           <div class="filters" role="group" aria-label="Filter by style" data-field="collection">
             <button type="button" data-filter="all" aria-pressed="true">All styles</button>
             <button type="button" data-filter="gradient" aria-pressed="false">Gradients</button>
@@ -45,8 +55,8 @@
             <button type="button" data-filter="mixed" aria-pressed="false">Mixed</button>
           </div>
         </div>
+        <p id="result-count" role="status"></p>
       </div>
-      <p class="visually-hidden" id="result-count" aria-live="polite"></p>
       <div class="gallery-grid">
         <article class="wallpaper" data-collection="gradient" data-tone="mixed">
           <a class="art-link" href="previews/chromatic-tides.jpg" aria-label="Preview Chromatic Tides">
@@ -328,7 +338,7 @@
           </div>
         </article>
       </div>
-      <p class="empty-gallery" hidden>No wallpapers match these filters.</p>
+      <p class="empty-gallery" hidden>No wallpapers match your search and filters.</p>
     </section>
   </main>
 
